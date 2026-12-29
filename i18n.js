@@ -77,6 +77,7 @@ const EN = {
   'contact.legalAddr': '238340, Kaliningrad region, Svetly, Volochaevskoye, Tsentralnaya st. 34, premises II of “D”',
   'cursor.call': 'Call',
   'footer.copy': '© 2005–2026 Baltic Seafood LLC', 'footer.top': 'Back to top ↑',
+  'footer.concept': 'Concept, not the company’s official website',
 
   // страница продукта
   'pp.back': '← All products', 'pp.specs': 'Specifications', 'pp.tbd': 'to be confirmed',
@@ -166,6 +167,7 @@ const DE = {
   'contact.legalAddr': '238340, Region Kaliningrad, Swetly, Wolotschajewskoje, Zentralnaja-Straße 34, Räume II von „D“',
   'cursor.call': 'Anrufen',
   'footer.copy': '© 2005–2026 Baltic Seafood LLC', 'footer.top': 'Nach oben ↑',
+  'footer.concept': 'Konzept, keine offizielle Website des Unternehmens',
 
   'pp.back': '← Alle Produkte', 'pp.specs': 'Eigenschaften', 'pp.tbd': 'wird ergänzt',
   'pp.packing': 'Abpackung', 'pp.weight': 'Nettogewicht', 'pp.storage': 'Lagerung', 'pp.shelf': 'Haltbarkeit', 'pp.origin': 'Herkunft',
