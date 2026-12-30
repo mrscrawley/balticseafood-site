@@ -7,7 +7,7 @@
 <title>Страница не найдена — Балтийские Морепродукты</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#04080c">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
@@ -150,9 +150,9 @@ h1 em { color: var(--gold-2); font-style: normal; }
 <div class="depth" aria-hidden="true"><span class="v" data-i18n="depth.label">Глубина</span><div class="bar"><i></i></div><b><span id="d">0</span> <span data-i18n="depth.unit">м</span></b></div>
 
 <script type="module">
-import { applyI18n, LANG } from './i18n.js?v=1798607232';
-import { typograf } from './typo.js?v=1798607232';
-import { setupTransitions } from './transition.js?v=1798607232';
+import { applyI18n, LANG } from './i18n.js?v=1798618559';
+import { typograf } from './typo.js?v=1798618559';
+import { setupTransitions } from './transition.js?v=1798618559';
 applyI18n();
 typograf(document.body, LANG);
 document.querySelectorAll('.lang a').forEach((a) => { a.href = `index.html?lang=${a.dataset.lang}`; });

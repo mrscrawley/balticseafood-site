@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { applyI18n, T, tr, LANG } from './i18n.js?v=1798607232';
-import { typograf } from './typo.js?v=1798607232';
-import { setupLiquid } from './liquid.js?v=1798607232';
-import { setupTransitions } from './transition.js?v=1798607232';
+import { applyI18n, T, tr, LANG } from './i18n.js?v=1798618559';
+import { typograf } from './typo.js?v=1798618559';
+import { setupLiquid } from './liquid.js?v=1798618559';
+import { setupTransitions } from './transition.js?v=1798618559';
 
 applyI18n();
 typograf(document.body, LANG);
@@ -859,13 +859,7 @@ function setupScroll() {
   }
   showProduct(0);
 
-  ScrollTrigger.create({
-    trigger: '.products', start: 'top top', end: '+=260%', pin: '.products__pin', scrub: true,
-    onUpdate: (s) => {
-      showProduct(Math.min(2, Math.floor(s.progress * 3)));
-      gsap.set('.products__progress i', { scaleX: s.progress });
-    },
-  });
+  setupProductSteps(showProduct, items);
   ScrollTrigger.create({
     trigger: '.products', start: 'top bottom', end: 'bottom top',
     onToggle: (s) => { tinState.visible = s.isActive; if (s.isActive) resizeTin(); },
@@ -882,6 +876,92 @@ function setupScroll() {
 
   ScrollTrigger.refresh();
   computeKeys();
+}
+
+/* ---------- Консервы: один жест = один товар ----------
+   Прокрутка никогда не блокируется. Как только ясно направление жеста, банка сразу меняется,
+   а когда жест закончился, страница мягко доезжает до этого товара. На телефоне прокрутка родная, без доводки. */
+function setupProductSteps(showProduct, items) {
+  const STOPS = [0.04, 0.5, 0.96], LAST = STOPS.length - 1;
+  const bar = document.querySelector('.products__progress i');
+  const nearest = (p) => STOPS.reduce((k, v, i) => (Math.abs(v - p) < Math.abs(STOPS[k] - p) ? i : k), 0);
+  // линия внизу заполнена на треть на первом товаре, на две трети на втором, целиком на третьем
+  const fill = (p) => {
+    if (isTouch) return p;
+    let k = 0;
+    while (k < LAST && p > STOPS[k]) k++;
+    const a = k ? STOPS[k - 1] : 0;
+    return clamp((k + clamp((p - a) / (STOPS[k] - a))) / STOPS.length);
+  };
+  let aim = -1;   // товар, к которому едем; пока он задан, промежуточная прокрутка картинку не меняет
+  const st = ScrollTrigger.create({
+    trigger: '.products', start: 'top top', end: isTouch ? '+=200%' : '+=260%', pin: '.products__pin',
+    onUpdate: (s) => {
+      if (aim < 0) showProduct(isTouch ? Math.min(LAST, Math.floor(s.progress * 3)) : nearest(s.progress));
+      bar.style.transform = `scaleX(${fill(s.progress)})`;
+    },
+  });
+  const range = () => st.end - st.start;
+  const yAt = (p) => st.start + range() * p;
+  const at = (y) => (y - st.start) / range();
+  const free = () => { aim = -1; showProduct(nearest(st.progress)); };
+  let idle = 0, snapT = 0, from = null, acc = 0, dir = 0, snapping = false;
+
+  const go = (k, duration) => {
+    clearTimeout(snapT);
+    snapping = true; aim = k; showProduct(k);
+    lenis.scrollTo(yAt(STOPS[k]), { duration, easing: (t) => 1 - Math.pow(1 - t, 3), force: true });
+    snapT = setTimeout(() => { snapping = false; free(); }, duration * 1000 + 60);
+  };
+
+  // откуда начался жест: номер товара либо 'in', если пришли снаружи секции
+  const origin = () => (scrollY < st.start - 4 || scrollY > st.end + 4 ? 'in' : nearest(st.progress));
+  // куда ведёт жест: соседний товар, а при сильном жесте дальше; -1 - выход из секции
+  const pick = (p) => {
+    if (from === 'in') return nearest(p);
+    const next = from + dir;
+    if (next < 0 || next > LAST) return -1;
+    const far = nearest(p);
+    return dir > 0 ? Math.max(next, far) : Math.min(next, far);
+  };
+  const clear = () => acc * dir > 24;   // жест достаточно заметный, чтобы считать его намеренным
+
+  const settle = () => {
+    const f = from, p = st.progress, out = scrollY <= st.start || scrollY >= st.end;
+    let k = -1;
+    if (f !== null && !out) k = f === 'in' || clear() ? pick(p) : f;
+    from = null; acc = 0; dir = 0;
+    if (snapping) return;
+    if (k < 0) return free();
+    if (Math.abs(yAt(STOPS[k]) - scrollY) < 3) return free();
+    go(k, 0.85);
+  };
+
+  addEventListener('wheel', (e) => {
+    if (reduceMotion || e.ctrlKey || lenis.isStopped || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const d = Math.sign(e.deltaY);
+    if (!d) return;
+    if (snapping) {   // новый жест, не дожидаясь конца доводки: считаем от товара, к которому ехали
+      clearTimeout(snapT); snapping = false; from = aim; acc = 0;
+    } else if (from === null) { from = origin(); acc = 0; }
+    if (dir && d !== dir) { acc = 0; from = from === 'in' ? 'in' : Math.max(0, aim < 0 ? nearest(st.progress) : aim); }
+    dir = d;
+    acc += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+    if (from !== 'in' && clear() && scrollY >= st.start - 4 && scrollY <= st.end + 4) {
+      const k = pick(at(lenis.targetScroll));
+      if (k >= 0) { aim = k; showProduct(k); } else aim = -1;
+    }
+    clearTimeout(idle);
+    idle = setTimeout(settle, 140);
+  }, { passive: true });
+
+  // список справа: переход к товару по клику и с клавиатуры
+  items.forEach((li, i) => {
+    li.tabIndex = 0; li.setAttribute('role', 'button');
+    const open = () => (isTouch ? lenis.scrollTo(yAt((i + 0.5) / 3), { duration: 0.9 }) : go(i, 1));
+    li.addEventListener('click', open);
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
 }
 
 /* ---------- Карта поставок: настоящая Европа из точек ---------- */

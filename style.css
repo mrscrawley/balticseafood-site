@@ -322,6 +322,8 @@ section { position: relative; padding: 0 calc(var(--pad) + 56px) 0 var(--pad); }
   display: flex; gap: 18px; font-size: 14px; color: var(--muted); transition: color .6s var(--ease), transform .6s var(--ease);
 }
 .products__index li span { color: var(--faint); font-variant-numeric: tabular-nums; transition: color .6s; }
+.products__index li { cursor: pointer; }
+.products__index li:hover { color: var(--text); }
 .products__index li.is-active { color: var(--text); transform: translateX(-12px); }
 .products__index li.is-active span { color: var(--gold); }
 .products__progress { position: absolute; left: var(--pad); right: calc(var(--pad) + 90px); bottom: 48px; height: 1px; background: var(--faint); }
@@ -838,4 +840,10 @@ picture > source { display: none; }
   .nav__logo { letter-spacing: .12em; gap: 9px; }
   .nav__right { gap: 12px; }
   .nav__cta { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Консервы на телефоне: номера и линия видны над нижней панелью «Позвонить / Запрос» */
+@media (max-width: 900px) {
+  .products__pin { padding-bottom: 124px; }
+  .products__progress { bottom: 106px; }
 }

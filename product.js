@@ -1,7 +1,7 @@
-import { applyI18n, LI, LANG, tr, PRODUCT_LIST } from './i18n.js?v=1798607232';
-import { typograf } from './typo.js?v=1798607232';
-import { setupLiquid } from './liquid.js?v=1798607232';
-import { setupTransitions } from './transition.js?v=1798607232';
+import { applyI18n, LI, LANG, tr, PRODUCT_LIST } from './i18n.js?v=1798618559';
+import { typograf } from './typo.js?v=1798618559';
+import { setupLiquid } from './liquid.js?v=1798618559';
+import { setupTransitions } from './transition.js?v=1798618559';
 
 /* =========================================================
    Страница продукта (заглушка): данные из PRODUCT_LIST
