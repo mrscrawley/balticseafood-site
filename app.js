@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { applyI18n, T, tr, LANG } from './i18n.js?v=1798551109';
-import { typograf } from './typo.js?v=1798551109';
-import { setupLiquid } from './liquid.js?v=1798551109';
-import { setupTransitions } from './transition.js?v=1798551109';
+import { applyI18n, T, tr, LANG } from './i18n.js?v=1798607232';
+import { typograf } from './typo.js?v=1798607232';
+import { setupLiquid } from './liquid.js?v=1798607232';
+import { setupTransitions } from './transition.js?v=1798607232';
 
 applyI18n();
 typograf(document.body, LANG);

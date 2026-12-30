@@ -824,3 +824,18 @@ picture > source { display: none; }
 .coast__title { line-height: .98; }
 .contact__title { line-height: .96; }
 .title { line-height: 1; }
+
+/* ---------- Шапка на окнах 901-1320 px: меню не должно касаться логотипа и языков ---------- */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .nav { gap: 24px; }
+  .nav__links { gap: 18px; font-size: 12.5px; letter-spacing: .02em; }
+  .nav__right { gap: 16px; }
+  .nav .sound__label { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .nav { padding-left: 24px; padding-right: 24px; gap: 16px; }
+  .nav__links { gap: 13px; font-size: 12px; letter-spacing: 0; }
+  .nav__logo { letter-spacing: .12em; gap: 9px; }
+  .nav__right { gap: 12px; }
+  .nav__cta { padding-left: 16px; padding-right: 16px; }
+}
